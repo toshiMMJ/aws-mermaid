@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aws-mermaid"
+version = "0.1.0"
+description = "AWS のリソース ID から関連リソースを辿り、Mermaid 構成図を出力する CLI"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["boto3>=1.28"]
+
+[project.optional-dependencies]
+test = ["pytest", "moto[ec2,elbv2,rds,awslambda,autoscaling,iam]>=5"]
+
+[project.scripts]
+aws-mermaid = "aws_mermaid.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
